@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star rating</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quantico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0%;
+            box-sizing: border-box;
+
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(90deg, rgb(255, 44, 195) 0%, rgb(0, 255, 51) 100%);
+
+        }
+
+        .rating_heading {
+            font-family: 'Quantico', monospace;
+            font-weight: 900;
+            color:rgb(0, 255, 238);
+            animation : scale-up 1s ease;
+            
+        }
+
+        @keyframes scale-up {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .star_rating {
+            user-select: none;
+            background-color: rgb(9, 255, 0);
+            padding: 1.4rem 2rem;
+            margin : 2rem;
+            border-radius: 0.8rem;
+            text-align: center;
+            animation : slide-up 1s ease;
+            font-family: 'Quantico', monospace;
+            color:blueviolet;
+        }
+        .star_rating button[type="submit"] {
+            background-color: #ff1493; /* couleur du bouton */
+            color: white;              /* couleur du texte */
+            border: none;
+            padding: 0.6rem 1.2rem;
+            order-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        @keyframes slide-up {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        .star {
+            font-size: 3rem;
+            color: rgba(255, 0, 183, 0.859);    
+            background: unset;
+            border: none;
+        }
+
+        .star:hover {
+            cursor: pointer;
+            color: rgb(255, 176, 233);
+        }
+    </style>
+
+</head>
+<body>
+    <h1 class="rating_heading"> Let's mettre une note sur notre activité sexuelle !!! YOuhouuuuuuuuu 🎉🥳🦡💖 </h1>
+    <div class="star_rating">
+        <p> How was your experience ? 🦦(je sais que comme ça, ça l'air d'une blague mais je suis très sérieuse. Je veux savoir pour améliorer mes performances. Un avis détaillé serait apprécié :))</p>
+        <button class="star">&#9734;</button>
+        <button class="star">&#9734;</button>
+        <button class="star">&#9734;</button>
+        <button class="star">&#9734;</button>
+        <button class="star">&#9734;</button>
+        <p class="current_rating">= 0 0f 5</p>
+        <form action="https://formspree.io/f/mkgdaogw" method="POST">
+            <input type="hidden" name="rating" id="ratingInput" value="0">
+        
+            <label>Votre avis nous intéresse ! Laissez un commentaire (stpppppppppppppp 💖 ):</label><br>
+            <textarea name="comment" required cols="40" rows="5"></textarea>
+            <br><br>
+        
+            <button type="submit"> ✨Envoyer✨ </button>
+        </form>
+    </div>
+    
+    <script>
+        const allStars = document.querySelectorAll('.star');
+        let current_rating = document.querySelector('.current_rating');
+
+        allStars.forEach((star, index ) => {
+            star.onclick = function() {
+                
+                let current_star_level = index + 1;
+                current_rating.innerHTML = `= ${current_star_level} of 5`;
+                document.getElementById('ratingInput').value = current_star_level;
+                allStars.forEach((star, index) => {
+                    if (current_star_level >= index + 1) {
+                        star.innerHTML = '&#9733;'; // filled star
+                    } else {
+                        star.innerHTML = '&#9734;'; // empty star
+                    }
+                })
+            }
+        })
+    </script>
+</body>
+</html>
